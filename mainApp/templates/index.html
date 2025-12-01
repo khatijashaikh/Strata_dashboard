@@ -1,0 +1,825 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STRATA - School of Entrepreneurship</title>
+
+  <!-- Bootstrap & Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
+  <link rel="stylesheet" href="{% static 'mainApp/css/style.css' %}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" rel="stylesheet" />
+  <!-- Bootstrap Bundle JS (for alert-close functionality) -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
+
+
+
+
+<!-- // js  -->
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const hasMessages = document.querySelector('.alert');
+    if (hasMessages) {
+      // Optional: Scroll to top to show the alert
+      window.scrollTo(0, 0);
+    }
+  });
+</script>
+
+  <!-- Custom JS -->
+  <script src="{% static 'mainApp/js/script.js' %}"></script>
+
+
+<style>
+/* Navbar Fix: White Background */
+#navbar {
+  background-color: rgb(17, 21, 122) !important;
+  transition: background-color 0.3s ease;
+  z-index: 999;
+}
+
+/* Navbar Links - Dark Color */
+.nav-item .nav-link {
+  color: #fdf9f9 !important;
+  font-weight: 550;
+  letter-spacing: 1px;
+  border-radius: 3px;
+  transition: 0.3s ease;
+}
+
+.nav-item .nav-link:hover,
+.nav-item .nav-link.active {
+  background: #ffa500;
+  color: white !important;
+}
+
+/* Nav Links Mobile Toggle */
+.nav-links {
+  display: none;
+  flex-direction: column;
+  background-color: white;
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 100%;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.nav-links.active {
+  display: flex;
+}
+
+/* Logo */
+#logo {
+  font-size: 36px;
+  font-weight: 550;
+  color: #1a1a1a;
+  text-shadow: 0px 1px 1px orange;
+  margin-bottom: 5px;
+}
+
+#logo span {
+  color: orange;
+}
+
+/* Gallery Section */
+.gallery-section {
+  background-color: #f8f9fa;
+}
+
+.scroll-gallery {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+.gallery-item {
+  flex: 0 0 auto;
+  width: 250px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Gallery Arrows */
+.scroll-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  font-size: 28px;
+  padding: 10px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.scroll-arrow.left {
+  left: -20px;
+}
+
+.scroll-arrow.right {
+  right: -20px;
+}
+
+/* Modal Gallery */
+.gallery-modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding-top: 60px;
+}
+
+.gallery-modal.active {
+  display: flex;
+}
+
+.gallery-modal img.modal-content {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+}
+
+.modal-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 36px;
+  color: white;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 10px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.modal-arrow.left {
+  left: 20px;
+}
+
+.modal-arrow.right {
+  right: 20px;
+}
+
+/* Orange Button */
+.btn-orange {
+  background-color: #ff6600 !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 10px 20px !important;
+  font-weight: bold;
+  border-radius: 8px !important;
+  transition: background-color 0.3s ease;
+  text-decoration: none !important;
+  display: inline-block;
+}
+
+.btn-orange:hover {
+  background-color: #e65c00 !important;
+  color: #fff !important;
+}
+
+/* Fullscreen Video Background */
+.home {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.bg-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Content over video */
+.home .content {
+  position: relative;
+  z-index: 1;
+  color: white;
+  padding-top: 80px;
+  text-align: center;
+}
+
+
+
+
+
+/* Mentor Section */
+.mentors-section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.mentors-section h1 {
+  margin-bottom: 40px;
+  font-size: 2.5em;
+  color: #333;
+}
+
+.mentors-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+
+
+
+
+.mentor-img-square {
+    width: 100%;
+    height: 220px; /* Adjust height as needed */
+    object-fit: cover; /* Cover the entire square area */
+    border-radius: 0; /* No rounded corners, no circles */
+    margin: 0 auto 15px auto;
+    display: block;
+    background-color: #f4f4f4; /* Optional fallback background */
+  }
+/* TEMPLATE */
+.strata-animation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 60px;
+  margin: 0 auto 60px auto;
+  max-width: 1100px;
+  padding: 0 10px;
+}
+
+.animated-card {
+  background: linear-gradient(145deg, #cce6ff, #99ccff);
+  /* border: none;  No border at all */
+  color: #003366;
+  border-radius: 50%;
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.07rem;
+  font-weight: 500;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(35px) scale(0.85);
+  transition: opacity 0.5s, transform 0.5s;
+  padding: 18px;
+  box-shadow: none; /* No glow, no shadow */
+}
+
+.animated-card.visible {
+  opacity: 1;
+  transform: translateY(0px) scale(1.03);
+  animation: pop-cards 0.53s forwards;
+  box-shadow: none;
+}
+
+@keyframes pop-cards {
+  0%   { transform: translateY(35px) scale(0.85);}
+  68%  { transform: translateY(-12px) scale(1.12);}
+  100% { transform: translateY(0px)  scale(1.03);}
+}
+
+@media (max-width: 800px) {
+  .strata-animation { gap: 32px; }
+  .animated-card { width: 120px; height: 120px; font-size: 0.86rem; }
+}
+@media (max-width: 600px) {
+  .strata-animation { flex-wrap: wrap; gap: 22px; }
+  .animated-card { width: 98px; height: 98px; font-size: 0.76rem; }
+}
+
+
+
+
+
+</style>
+
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top" id="navbar">
+  <div class="container">
+    <a class="navbar-brand d-flex flex-column align-items-start" href="/">
+      <img src="{% static 'mainApp/css/image/images/strata.jpg' %}" alt="Strata Logo" height="50" />
+      <h4><span class="text-white small mt-1">School of Entrepreneurship</span></h4>
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavDropdown"
+      aria-controls="navbarNavDropdown"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#program">Program</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mentors">Mentors</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#team">Meet the Team</a></li>
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            href="#"
+            data-bs-toggle="modal"
+            data-bs-target="#formModal"
+            >Chat with us</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+
+
+<!-- Messages -->
+{% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<!-- Home Section -->
+<div class="home" id="home">
+  <video autoplay muted loop class="bg-video">
+    <source src="{% static 'mainApp/css/Video/Video/strata Room .mp4' %}" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+  <div class="content"></div>
+</div>
+
+<!-- Program Section -->
+<section class="program" id="program">
+  <div class="container">
+    <div class="main-txt text-center mb-4"><h1><span>6</span>-Month Program</h1></div>
+    <div class="row align-items-center justify-content-center">
+      <div class="col-md-6 py-3">
+        <div class="img-card hover-effect">
+          <img src="{% static 'mainApp/css/image/images/college2.jpg' %}" alt="Program 1" class="img-fluid" />
+          <div class="overlay-text">Startup Mindset</div>
+        </div>
+      </div>
+      <div class="col-md-6 py-3">
+        <div class="img-card hover-effect">
+          <img src="{% static 'mainApp/css/image/images/college1.jpg' %}" alt="Program 2" class="img-fluid" />
+          <div class="overlay-text">Hands-on Experience</div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <button class="submit btn btn-primary" data-bs-toggle="modal" data-bs-target="#formModal">Apply Now</button>
+    </div>
+  </div>
+
+  <!-- Animation 2 -->
+  
+<div class="strata-animation mt-5 mb-5"> 
+  <div class="animated-card">Where you don’t leave <br> your business</div>
+  <div class="animated-card">Life time strata alumni</div>
+  <div class="animated-card">Again mentors from top industry ladder</div>
+</div>
+
+</section>
+
+<!-- Mentors Section (5 Mentors, Square Images, Colored Heading) -->
+<section class="mentors-section" id="mentors">
+  <div class="container">
+    <h1 class="text-center mb-4">
+      Our <span class="text-primary">Mentors</span>
+    </h1>
+    <div class="row align-items-center justify-content-center">
+      <div class="col-md-2 col-6 py-3">
+        <div class="mentor-card text-center">
+          <img src="{% static 'mainApp/css/image/images/g1.jpg' %}" alt="Mentor 1" class="mentor-img-square" />
+          <h2 class="h5 mb-1">Dr. Asha Rao</h2>
+          <p class="mb-0">AI/ML Specialist</p>
+        </div>
+      </div>
+      <div class="col-md-2 col-6 py-3">
+        <div class="mentor-card text-center">
+          <img src="{% static 'mainApp/css/image/images/g2.jpg' %}" alt="Mentor 2" class="mentor-img-square" />
+          <h2 class="h5 mb-1">Mr. John Smith</h2>
+          <p class="mb-0">UI/UX Expert</p>
+        </div>
+      </div>
+      <div class="col-md-2 col-6 py-3">
+        <div class="mentor-card text-center">
+          <img src="{% static 'mainApp/css/image/images/g3.jpg' %}" alt="Mentor 3" class="mentor-img-square" />
+          <h2 class="h5 mb-1">Ms. Priya Sharma</h2>
+          <p class="mb-0">Cybersecurity Analyst</p>
+        </div>
+      </div>
+      <div class="col-md-2 col-6 py-3">
+        <div class="mentor-card text-center">
+          <img src="{% static 'mainApp/css/image/images/g4.jpg' %}" alt="Mentor 4" class="mentor-img-square" />
+          <h2 class="h5 mb-1">Dr. Ravi Patel</h2>
+          <p class="mb-0">Data Scientist</p>
+        </div>
+      </div>
+      <div class="col-md-2 col-6 py-3">
+        <div class="mentor-card text-center">
+          <img src="{% static 'mainApp/css/image/images/g5.jpg' %}" alt="Mentor 5" class="mentor-img-square" />
+          <h2 class="h5 mb-1">Mrs. Neha Verma</h2>
+          <p class="mb-0">Cloud Architect</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- pdf opener -->
+<!-- <section class="container my-5 text-center">
+  <div class="main-txt"><h1>Explore <span>Programs</span></h1></div>
+
+  <div class="d-inline-flex gap-3">
+    <a href="{% static 'mainApp/css/docs/program1.pdf' %}" target="_blank" class="btn btn-orange">
+      Explore Program 1
+    </a>
+
+    <a href="{% static 'mainApp/css/docs/program2.pdf' %}" target="_blank" class="btn btn-orange">
+      Explore Program 2
+    </a>
+  </div>
+</section>
+
+
+<!-About Us -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="main-txt"><h1>About <span>Us</span></h1></div>
+    <div class="row align-items-center" style="margin-top: 30px;">
+      <div class="col-md-6 py-3">
+        <div class="video-wrapper">
+          <video autoplay muted loop playsinline>
+            <source src="{% static 'mainApp/css/Video/Video/hero-video.mp4' %}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+      <div class="col-md-6 py-3">
+        <h2><strong>How Strata Helps Founders</strong></h2>
+        <p>Strata prepares India’s next doers — building real businesses with real mentors inside real market conditions.</p>
+        <!-- <button id="about-btn">Read More...</button> -->
+         <div class="d-inline-flex gap-3">
+    <!-- <a href="{% static 'mainApp/css/docs/program1.pdf' %}" target="_blank" class="btn btn-orange">
+      Explore Program 1
+    </a> -->
+
+    <a href="{% static 'mainApp/css/docs/program2.pdf' %}" target="_blank" class="btn btn-orange">
+      Explore Program 1
+    </a>
+  </div>
+      </div>
+    </div>
+  </div>
+  <!-- Animated Cards Section without heading -->
+<div class="strata-animation mt-5 mb-5"> 
+  <div class="animated-card">Funding Opportunity Up to<br>₹10 Lacs</div>
+  <div class="animated-card">Mentorship from Top<br>Industry Leaders</div>
+  <div class="animated-card">State of Art Business<br>Ready Campus</div>
+</div>
+</section>
+
+
+
+
+
+
+  <script>
+ document.addEventListener("DOMContentLoaded", function() {
+  const cards = document.querySelectorAll('.animated-card');
+
+  // Animation trigger function
+  function animateCards() {
+    cards.forEach(card => card.classList.remove('visible'));
+    cards.forEach((card, index) => {
+      setTimeout(() => {
+        card.classList.add('visible');
+      }, 500 + index * 600);
+    });
+  }
+
+  // Initial animation on page load
+  animateCards();
+
+  // Sections to observe
+  const sectionsToObserve = ['about', 'program'];
+
+  let isAnimating = false;  // flag to prevent animation flooding
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !isAnimating) {
+          isAnimating = true;
+          animateCards();
+
+          // Allow re-animation after 2 seconds
+          setTimeout(() => {
+            isAnimating = false;
+          }, 2000);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    // Observe all necessary sections
+    sectionsToObserve.forEach(id => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+  }
+
+  // Also listen to clicks on About and Program nav links to trigger animation
+  const navSelectors = ['a[href="#about"]', 'a[href="#program"]', '.nav-about', '.nav-program'];
+
+  navSelectors.forEach(selector => {
+    const navLinks = document.querySelectorAll(selector);
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        animateCards();
+      });
+    });
+  });
+});
+
+
+</script>
+
+
+<!-- ✅ Gallery Section -->
+<section class="gallery-section py-5" id="gallery">
+  <div class="container">
+    <div class="main-txt text-center mb-4">
+      <h1><span style="color: #007bff;">G</span>allery</h1>
+    </div>
+
+    <div class="gallery-wrapper position-relative">
+      <button class="scroll-arrow left" onclick="scrollGallery(-1)">&#8592;</button>
+
+      <div class="scroll-gallery" id="scrollGallery">
+        {% for img in images %}
+        <div class="gallery-item" onclick="openModal(this)">
+<img src="{% static 'mainApp/css/image/images/' %}{{ img }}?v={{ forloop.counter }}" alt="Gallery {{ forloop.counter }}">
+        </div>
+        {% endfor %}
+      </div>
+
+      <button class="scroll-arrow right" onclick="scrollGallery(1)">&#8594;</button>
+    </div>
+  </div>
+
+  <!-- ✅ Modal -->
+  <div id="galleryModal" class="gallery-modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <button class="modal-arrow left" onclick="changeModalImage(-1)">&#8592;</button>
+    <img class="modal-content" id="modalImg" />
+    <button class="modal-arrow right" onclick="changeModalImage(1)">&#8594;</button>
+  </div>
+</section>
+
+<script>
+let currentImageIndex = 0;
+let images = [];
+
+function openModal(element) {
+  images = Array.from(document.querySelectorAll('.gallery-item img'));
+  const clickedImg = element.querySelector('img');
+  const modal = document.getElementById("galleryModal");
+  const modalImg = document.getElementById("modalImg");
+
+  currentImageIndex = images.findIndex(img => img.src === clickedImg.src);
+  modalImg.src = images[currentImageIndex].src;
+  modal.classList.add("active");
+}
+
+function closeModal() {
+  document.getElementById("galleryModal").classList.remove("active");
+}
+
+function changeModalImage(direction) {
+  currentImageIndex += direction;
+  if (currentImageIndex < 0) currentImageIndex = images.length - 1;
+  if (currentImageIndex >= images.length) currentImageIndex = 0;
+  document.getElementById("modalImg").src = images[currentImageIndex].src;
+}
+
+function scrollGallery(direction) {
+  const gallery = document.getElementById('scrollGallery');
+  const scrollAmount = 300;
+  gallery.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+}
+</script>
+
+
+<!-- Meet the Team -->
+<section class="services" id="team">
+  <div class="container">
+    <div class="main-txt"><h1><span>Meet</span> the Team</h1></div>
+    <div class="row" style="margin-top: 30px;">
+      <div class="col-md-4 py-3">
+        <div class="card">
+          <img src="{% static 'mainApp/css/image/images/img 1.jpg' %}" alt="CA Sanjay Bakliwal" class="team-img">
+          <div class="card-body text-center">
+            <h3>CA Sanjay Bakliwal</h3>
+            <p>Visionary entrepreneur and strategist.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 py-3">
+        <div class="card">
+          <img src="{% static 'mainApp/css/image/images/sir 2.jpg' %}" alt="Dr. Mangesh Dash" class="team-img">
+          <div class="card-body text-center">
+            <h3>Dr. Mangesh Dash</h3>
+            <p>Master NLP trainer and business coach.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 py-3">
+        <div class="card">
+          <img src="{% static 'mainApp/css/image/images/sir 3.jpg' %}" alt="CA Samyak Bakliwal" class="team-img">
+          <div class="card-body text-center">
+            <h3>CA Samyak Bakliwal</h3>
+            <p>Young entrepreneur leading innovation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer">
+  <h1><span>S</span>trata</h1>
+  <p>Don’t just dream of success — build it with Strata</p>
+  <div class="social-links">
+    <a href="https://www.stratasoe.com" target="_blank"><i class="fa-solid fa-globe"></i></a>
+    <a href="https://www.instagram.com/strata.school" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://youtube.com/@strataschoolofentrepreneurship" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+    <a href="https://www.linkedin.com/company/strata-school-of-entrepreneurship" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+  </div>
+  <div class="credit"><p>Website by STRATA SCHOOL OF ENTREPRENEURSHIP</p></div>
+  <div class="copyright"><p>&copy; 2025 Strata SOE. All rights reserved.</p></div>
+</footer>
+
+<!-- Bootstrap Modal Form -->
+<form method="POST" action="">
+  {% csrf_token %}
+  <div class="modal fade" id="formModal" tabindex="-1" aria-labelledby="formModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content rounded-3 shadow-sm">
+        <div class="modal-header bg-dark text-white">
+          <h5 class="modal-title" id="formModalLabel">Apply Now</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control" name="name" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email address</label>
+            <input type="email" class="form-control" name="email" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Contact Number</label>
+            <input type="tel" class="form-control" name="phone" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message / Business Background</label>
+            <textarea class="form-control" name="message" rows="3" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer border-0 px-4 pb-4">
+          <button type="submit" class="btn btn-primary w-100 py-2">Apply Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<!-- <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Show modal only if not previously shown in this session
+    if (!sessionStorage.getItem("formModalShown")) {
+      var myModal = new bootstrap.Modal(document.getElementById('formModal'));
+      myModal.show();
+      sessionStorage.setItem("formModalShown", "true");
+    }
+  });
+</script> -->
+
+
+
+
+<!-- <form method="POST" action="">
+  {% csrf_token %}
+  <div class="modal-body px-4 py-3">
+    <div class="mb-3"><label class="form-label">Full Name</label><input type="text" class="form-control" name="name" required></div>
+    <div class="mb-3"><label class="form-label">Email address</label><input type="email" class="form-control" name="email" required></div>
+    <div class="mb-3"><label class="form-label">Contact Number</label><input type="tel" class="form-control" name="phone" required></div>
+    <div class="mb-3"><label class="form-label">Message / Business Background</label><textarea class="form-control" rows="3"></textarea></div>
+  </div>
+  <div class="modal-footer border-0 px-4 pb-4">
+    <button type="submit" class="btn btn-primary w-100 py-2">Submit</button>
+  </div>
+</form> -->
+
+
+<!-- <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let toggle = document.querySelector(".toggle");
+    let navigation = document.querySelector(".navigation");
+    let main = document.querySelector(".main");
+
+    toggle.onclick = function () {
+      navigation.classList.toggle("active");
+      main.classList.toggle("active");
+    };
+  });
+</script> -->
+
+  <!-- Ye alert test karne ke liye hai
+  <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+    This is a success alert with a close button!
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div> -->
+
+<!-- Bootstrap Bundle JS -->
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script src="{% static 'mainApp/js/navbar.js' %}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var navLinks = document.querySelectorAll('.navbar-nav .nav-link:not([data-bs-toggle])');
+  var navbarCollapse = document.getElementById('navbarNavDropdown');
+  navLinks.forEach(function(link) {
+    link.addEventListener('click', function() {
+      if (window.getComputedStyle(document.querySelector('.navbar-toggler')).display !== "none") {
+        var bsCollapse = new bootstrap.Collapse(navbarCollapse, {toggle: false});
+        bsCollapse.hide();
+      }
+    });
+  });
+});
+</script>
+
+
+</body>
+</html>
